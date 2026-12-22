@@ -1,10 +1,12 @@
 @import "tailwindcss";
-@theme { --color-ink: #192341; --color-brand: #05cdfa; }
-body { @apply bg-white text-ink antialiased; }
+@theme { --color-ink: #0e052e; --color-brand: #8b5cf6; --font-sans: "Poppins", system-ui, sans-serif; }
+body { @apply bg-[#fbfaf8] text-[#313135] antialiased; }
+@layer base { h1, h2 { font-family: "Fraunces Variable", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 380; color: var(--head, #0e052e); } }
 @layer components {
-  .btn { @apply inline-flex items-center justify-center rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white hover:opacity-90; }
-  .btn-alt { @apply inline-flex items-center justify-center rounded-md border border-ink/25 px-4 py-2 text-sm font-semibold hover:bg-ink/5; }
-  .field { @apply w-full rounded-md border border-ink/20 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-2 focus:outline-brand; }
-  .card { @apply rounded-xl border border-ink/10 bg-white p-5; }
+  .display { font-family: "Fraunces Variable", Georgia, serif; }
+  .btn { @apply inline-flex items-center justify-center rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:opacity-90; }
+  .btn-alt { @apply inline-flex items-center justify-center rounded-lg border border-ink/20 px-4 py-2 text-sm font-semibold hover:bg-ink/5; }
+  .field { @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-2 focus:outline-brand; }
+  .card { @apply rounded-xl border border-[#e4dcd0] bg-white p-5; }
   .label { @apply grid gap-1 text-sm font-medium; }
 }

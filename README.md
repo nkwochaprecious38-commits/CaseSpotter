@@ -3,9 +3,11 @@
 Legal intelligence workspace for plaintiff firms. Next.js, TypeScript, Tailwind, Supabase, Gemini.
 
 ## Status
-Working: accounts, portfolio, case analysis, valuation, conflict register, plaintiff intake,
-matter assistant, billing.
-**Not built yet:** the public marketing site. `/` is an interim page with the logo, Sign in and Get started.
+Public site (28 pages plus 6 articles) and workspace: accounts, portfolio, case screening, valuation,
+conflict register, plaintiff intake, matter assistant, billing. Contact and newsletter forms save to `cs_enquiries`.
+
+Needs configuration before it works: the SQL migration (all workspace data and forms), a Gemini key and model
+(screening and assistant), and the Stripe webhook (upgrades).
 
 ## Setup
 1. Run `supabase/migrations/0001_casespotter.sql` in the Supabase SQL editor. Tables are prefixed `cs_`.

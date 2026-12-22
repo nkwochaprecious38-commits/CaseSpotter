@@ -145,3 +145,26 @@ revoke all on function public.cs_consume_ai(text), public.cs_intake_info(uuid),
 grant execute on function public.cs_consume_ai(text) to authenticated;
 grant execute on function public.cs_intake_info(uuid), public.cs_submit_intake(uuid,text,text,text)
   to anon, authenticated;
+
+-- Website enquiries and newsletter sign-ups. Read them in the Supabase table editor.
+create table public.cs_enquiries (
+  id uuid primary key default gen_random_uuid(),
+  kind text not null check (kind in ('contact','newsletter')),
+  name text not null default '' check (length(name) <= 160),
+  email text not null check (length(email) between 3 and 200),
+  firm text not null default '' check (length(firm) <= 160),
+  message text not null default '' check (length(message) <= 4000),
+  created_at timestamptz not null default now()
+);
+alter table public.cs_enquiries enable row level security;
+revoke all on public.cs_enquiries from anon, authenticated;
+
+create function public.cs_enquire(p_kind text, p_name text, p_email text, p_firm text, p_message text)
+returns boolean language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.cs_enquiries where created_at > now() - interval '1 hour') >= 200 then return false; end if;
+  insert into public.cs_enquiries (kind,name,email,firm,message) values (p_kind,p_name,p_email,p_firm,p_message);
+  return true;
+end $$;
+revoke all on function public.cs_enquire(text,text,text,text,text) from public;
+grant execute on function public.cs_enquire(text,text,text,text,text) to anon, authenticated;
