@@ -25,4 +25,5 @@ Plan names and monthly limits are provisional; change them in `lib/plans.ts` and
 ## Hostinger
 Use a Node.js web app (Node 20.9 or later; static hosting will not work).
 Connect this repository, set the variables from `.env.example`, build with `npm run build`, start with `npm start`.
+The build uses Webpack because Hostinger's glibc is too old for Turbopack; do not remove `--webpack`.
 `NEXT_PUBLIC_*` values are read at build time, so set them before building.
