@@ -18,9 +18,8 @@
 .btns{ display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
 
 .hdr{ position:absolute; z-index:30; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.6rem clamp(1.5rem,3.4vw,3rem); min-height:72px; }
-.brand{ display:flex; align-items:center; gap:.45rem; } .brand img:first-child{ height:34px; } .brand img:last-child{ height:24px; }
-.brand img{ mix-blend-mode:multiply; } .dark .brand img{ filter:brightness(0) invert(1); mix-blend-mode:normal; }
-.dark .brand img:first-child{ filter:invert(1) hue-rotate(180deg); mix-blend-mode:screen; }
+.brand{ display:flex; align-items:center; gap:.45rem; } .brand img:nth-child(odd){ height:34px; } .brand img:nth-child(even){ height:24px; }
+.brand .on-dark,.dark .brand .on-light{ display:none; } .dark .brand .on-dark{ display:block; }
 .hdr-menu{ display:contents; }
 .hdr nav{ display:flex; gap:2rem; align-items:center; font-weight:500; } .hdr a:hover{ opacity:.65; }
 .drop{ position:relative; } .drop button{ display:flex; gap:.5rem; align-items:center; cursor:pointer; }

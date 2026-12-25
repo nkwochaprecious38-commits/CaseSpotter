@@ -13,7 +13,8 @@ export function Header() {
   return (
     <header className={`hdr ${open ? "is-open" : ""}`}>
       <Link href="/" className="brand" onClick={close} aria-label="CaseSpotter home">
-        <img src="/logo-mark.png" alt="" /><img src="/logo-wordmark.png" alt="CaseSpotter" />
+        <img className="on-light" src="/logo-mark.png" alt="" /><img className="on-light" src="/logo-wordmark.png" alt="CaseSpotter" />
+        <img className="on-dark" src="/logo-mark-light.png" alt="" /><img className="on-dark" src="/logo-wordmark-light.png" alt="CaseSpotter" />
       </Link>
       <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /></button>
       <div className="hdr-menu">
